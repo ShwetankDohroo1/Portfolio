@@ -8,6 +8,12 @@ import { styles } from "../styles";
 
 gsap.registerPlugin(ScrollTrigger);
 
+// Work entries have no public repo or deployment, and a couple of the older
+// projects carry prose like "Still working on it" in `deployment` rather than a
+// URL. Both used to render as a live-looking link that went nowhere, so a link
+// is only drawn when there is an actual address behind it.
+const isUrl = (v) => typeof v === "string" && /^https?:\/\//.test(v);
+
 const Projects = () => {
   //horizontal scroll
   useEffect(() => {
@@ -133,10 +139,11 @@ const Projects = () => {
       <div>
         <div className="flex flex-col">
           <p className="Heading text-[#f0dc82] text-4xl font-semibold">Work</p>
-          <h2 className={`${styles.sectionHeadText} HeadingText`}>My Projects.</h2>
+          <h2 className={`${styles.sectionHeadText} HeadingText`}>Experience &amp; Projects.</h2>
           <p className="Heading-desc mt-4 text-[#FFFFF0] text-2xl font-semibold">
-            Below are the projects that I have created or worked on since 2023. I have provided the
-            deployment links for deployed projects and GitHub links for the source code.
+            My professional work comes first, followed by the projects I have built since 2023.
+            Where something is public, there is a deployment link and a GitHub link for the
+            source; my work at Bajaj Finserv Health is internal, so it has neither.
           </p>
         </div>
       </div>
@@ -159,16 +166,20 @@ const Projects = () => {
                   </ul>
                 </div>
                 <div className="linkscol flex gap-4 text-red-300">
-                  <p className="text-lg font-semibold mt-4">
-                    <a href={project.deployment}>
-                      Deployment{" "}
-                    </a>
-                  </p>
-                  <p className="text-lg font-semibold mt-4">
-                    <a href={project.github}>
-                      GitHub
-                    </a>
-                  </p>
+                  {isUrl(project.deployment) && (
+                    <p className="text-lg font-semibold mt-4">
+                      <a href={project.deployment} target="_blank" rel="noopener noreferrer">
+                        Deployment{" "}
+                      </a>
+                    </p>
+                  )}
+                  {isUrl(project.github) && (
+                    <p className="text-lg font-semibold mt-4">
+                      <a href={project.github} target="_blank" rel="noopener noreferrer">
+                        GitHub
+                      </a>
+                    </p>
+                  )}
                 </div>
               </div>
             </div>
@@ -196,18 +207,22 @@ const Projects = () => {
                       ))}
                     </ul>
                   </div>
-                  <p className="text-lg font-semibold mt-4">
-                    Deployment{" "}
-                    <a href={project.deployment} target="_blank" rel="noopener noreferrer">
-                      <span className="text-blue-500">{project.deployment}</span>
-                    </a>
-                  </p>
-                  <p className="text-lg font-semibold mt-4">
-                    GitHub{" "}
-                    <a href={project.github} target="_blank" rel="noopener noreferrer">
-                      <span className="text-blue-500">{project.github}</span>
-                    </a>
-                  </p>
+                  {isUrl(project.deployment) && (
+                    <p className="text-lg font-semibold mt-4">
+                      Deployment{" "}
+                      <a href={project.deployment} target="_blank" rel="noopener noreferrer">
+                        <span className="text-blue-500">{project.deployment}</span>
+                      </a>
+                    </p>
+                  )}
+                  {isUrl(project.github) && (
+                    <p className="text-lg font-semibold mt-4">
+                      GitHub{" "}
+                      <a href={project.github} target="_blank" rel="noopener noreferrer">
+                        <span className="text-blue-500">{project.github}</span>
+                      </a>
+                    </p>
+                  )}
                 </div>
               </div>
             ))}
@@ -237,14 +252,20 @@ const Projects = () => {
                 </li>
               ))}
             </ul>
-            <div className="flex gap-4 mt-4">
-              <a href={project.deployment} target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline text-sm font-semibold">
-                Deployment
-              </a>
-              <a href={project.github} target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline text-sm font-semibold">
-                GitHub
-              </a>
-            </div>
+            {(isUrl(project.deployment) || isUrl(project.github)) && (
+              <div className="flex gap-4 mt-4">
+                {isUrl(project.deployment) && (
+                  <a href={project.deployment} target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline text-sm font-semibold">
+                    Deployment
+                  </a>
+                )}
+                {isUrl(project.github) && (
+                  <a href={project.github} target="_blank" rel="noopener noreferrer" className="text-blue-600 hover:underline text-sm font-semibold">
+                    GitHub
+                  </a>
+                )}
+              </div>
+            )}
           </motion.div>
         ))}
       </div>

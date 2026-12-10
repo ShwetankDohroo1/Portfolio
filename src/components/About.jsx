@@ -28,11 +28,15 @@ const About = () => {
       </motion.div>
 
       <motion.p variants={fadeIn("", "", 0.1, 1)} className="Heading-desc xmt-4 text-[#FFFFF0] text-2xl font-semibold">
-        I'm a skilled software developer with experience in
-        JavaScript, frameworks like React, Node.js, and
-        Three.js. I'm a quick learner and collaborate closely with clients to
-        create efficient, scalable, and user-friendly solutions that solve
-        real-world problems. Let's work together to bring your ideas to life!
+        I'm a Full Stack Developer at Bajaj Finserv Health, working on the
+        software that processes health-insurance pre-authorisations and claims
+        for insurer partners. I joined as an intern in May 2025 and went
+        full-time in July 2026, on the same product throughout. Day to day I
+        build config-driven multi-tenant frontends in React, Next.js and
+        TypeScript, back them with Node.js APIs, and keep them observable with
+        OpenTelemetry traces and ClickHouse dashboards &mdash; the kind of work
+        where a shipped feature takes 30 minutes off how long a real claim takes
+        to process.
       </motion.p>
 
       <div className="mt-20 flex flex-wrap gap-10">
@@ -42,8 +46,8 @@ const About = () => {
       </div>
       <div className="marquee w-full mt-40" style={{ height: '7vh' }}>
         <div className="flex justify-center items-center w-full h-full text-5xl">
-          <span> ~ React.js ~ Node.js ~ Express ~ MongoDB ~ Gsap ~ Mongoose</span>
-          <span> ~ FramerMotion ~ TailwindCSS ~ Mongoose ~ JavaScript ~ Redis ~ MySQL ~</span>
+          <span> ~ React.js ~ Next.js ~ TypeScript ~ Node.js ~ NestJS ~ TanStack Query</span>
+          <span> ~ PostgreSQL ~ Redis ~ ClickHouse ~ OpenTelemetry ~ Prisma ~ TailwindCSS ~ Azure DevOps ~</span>
         </div>
       </div>
     </>

@@ -7,63 +7,69 @@ import tic from '../imgs/tic.png';
 import count from '../imgs/count.png';
 import ngo from '../imgs/ngo.png';
 import NodeFarm from '../imgs/NodeFarm.png'
+import S from '../imgs/S.png'
 export const techies = [
   {
     title: "React.js",
     about: [
-      "Redux",
-      "React Query",
-      "React Router",
-      "Tailwind CSS",
-      "Axios",],
+      "TanStack Query & Table",
+      "Zustand",
+      "React Hook Form + Zod",
+      "Storybook",
+    ],
   },
   {
-    title: "Java Script",
+    title: "Next.js",
     about: [
-      "Closure",
-      "Async/Sync",
-      "CallBacks",
-      "Promises",
+      "App Router",
+      "Multi-tenant builds",
+      "Config-driven UI",
+      "Remix",
+    ],
+  },
+  {
+    title: "TypeScript",
+    about: [
+      "Generics",
+      "Typed API clients",
+      "Zod schemas",
+      "Strict mode",
     ],
   },
   {
     title: "Node.js",
     about: [
+      "NestJS",
       "Express",
-      "CORS",
-      "Cookie-Parser",
-      "Routing",
+      "REST APIs",
+      "Prisma ORM",
     ],
   },
   {
-    title: "Three Fiber",
+    title: "Databases",
     about: [
-      "Canvas",
-      "Mesh",
+      "PostgreSQL",
+      "Redis",
+      "ClickHouse",
+      "MongoDB",
     ],
   },
   {
-    title: "BootStrap",
+    title: "Observability",
     about: [
-      "Bootstrap CSS",
-      "Bootstrap JS",
-      "Popper.js",
+      "OpenTelemetry",
+      "Traces & logs",
+      "Usage dashboards",
+      "Error-rate alerting",
     ],
   },
   {
-    title: "Framer Motion",
+    title: "DevOps",
     about: [
-      "Animations",
-      "Variants",
-      "Gestures",
-      "Spring Animations",
-    ],
-  },
-  {
-    title: "MongoDB",
-    about: [
-      "JSON-like BSON documents",
-      "NoSQL",
+      "Azure DevOps",
+      "YAML pipelines",
+      "Git",
+      "Postman",
     ],
   },
 ];
@@ -92,19 +98,19 @@ export const navLinks = [
 
 const services = [
   {
-    title: "Web Developer",
+    title: "Full Stack Developer",
     icon: web,
   },
   {
-    title: "FrontEnd Developer",
+    title: "React & Next.js",
     icon: frontend,
   },
   {
-    title: "BackEnd Developer",
+    title: "Node.js & APIs",
     icon: backend,
   },
   {
-    title: "3D Model Creator",
+    title: "Observability",
     icon: blender,
   },
 ];
@@ -165,6 +171,22 @@ const technologies = [
 ];
 
 const projects = [
+  {
+    title: "Bajaj Finserv Health",
+    company_name: "Full Stack Developer",
+    icon: S,
+    iconBg: "#223244",
+    date: "May 2025 - Present  (Intern to Full-Time, Jul 2026)",
+    points: [
+      "Full-stack work on a health-insurance claims platform used by insurer partners, helping cut claim-processing turnaround by 30 minutes per claim by moving processors from manual data entry to reviewing machine-extracted data.",
+      "Built modules for document categorisation and shortfall requests, line-item bill digitisation and export, ICD/PCS medical coding, rule-engine review with evidence links back into source documents, fraud and abuse signals, tariff digitisation and case audit logging.",
+      "Built a config-driven, multi-tenant Next.js frontend where columns, filters, tabs and stats come from config APIs, so one build serves four separate portals, both standalone and embedded.",
+      "Designed the shared table column generator that turns server column configs into TanStack Table columns, reused across every data-heavy screen and cutting repetitive table code.",
+      "Set up frontend observability on OpenTelemetry traces and logs with ClickHouse-backed dashboards for API call volume, 4xx error rates and per-module usage.",
+      "Optimised data fetching and caching with TanStack Query, and automated Storybook deployments through YAML CI/CD pipelines in Azure DevOps.",
+    ],
+    color: "#7dd3fc",
+  },
   {
     title: "PhilantroHub",
     company_name: "PhilrantoHub",
